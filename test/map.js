@@ -41,6 +41,34 @@ describe("mapEntity", () => {
     done()
   })
 
+  it("combines claims from properties mapped to the same field", () => {
+    const claims = { P31: ["Q1"], P279: ["Q2", "Q3"], P361: ["Q4"] }
+    expect(wds.mapSimpleClaims(claims)).deep.equal({
+      broader: ["Q1", "Q2", "Q3", "Q4"].map(wds.mapIdentifier),
+    })
+  })
+
+  it("reuses claim mappings across entities without changing their transforms", () => {
+    const claims = {
+      P31: ["Q5"],
+      P18: ["A B.jpg", "C.png"],
+      P856: ["https://example.org/", "https://example.com/"],
+      P625: [[51, 10], [52, 11]],
+      P999999: ["ignored"],
+    }
+    const expected = {
+      broader: [wds.mapIdentifier("Q5")],
+      depiction: [
+        "http://commons.wikimedia.org/wiki/Special:FilePath/A%20B.jpg",
+        "http://commons.wikimedia.org/wiki/Special:FilePath/C.png",
+      ],
+      url: "https://example.org/",
+      location: { type: "Point", coordinates: [10, 51] },
+    }
+    expect(wds.mapSimpleClaims(claims)).deep.equal(expected)
+    expect(wds.mapSimpleClaims(claims)).deep.equal(expected)
+  })
+
   it("mapMappingClaims", async () => {
     expect(wds.mapMappingClaims(Q42.claims)).deep.equal([])
 
