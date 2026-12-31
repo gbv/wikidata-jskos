@@ -459,6 +459,13 @@ jskos = wds.mapInfo(entity)
 // ...
 ```
 
+The [claim mappings](lib/claim-mappings.json) associate each Wikidata property
+with a JSKOS `field`. For example, `"P279": { "field": "broader" }` converts
+item IDs to identifiers and appends them to `broader`. Additional properties
+can target the same field. Set `"single": true` to take the first value of
+a property as a scalar. The optional `transform` selects a converter from
+`claimTransforms` in [mappers.js](lib/mappers.js), e.g. `mediaUrl` or `point`.
+
 #### Map simplified Wikidata entities
 
 Each method has a counterpart to map simplified Wikidata entities.

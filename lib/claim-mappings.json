@@ -1,0 +1,17 @@
+{
+  "P856": { "field": "url", "single": true },
+  "P18": { "field": "depiction", "transform": "mediaUrl" },
+  "P279": { "field": "broader" },
+  "P31": { "field": "broader" },
+  "P131": { "field": "broader" },
+  "P361": { "field": "broader" },
+  "P1433": { "field": "broader" },
+  "P155": { "field": "previous" },
+  "P156": { "field": "next" },
+  "P569": { "field": "startDate", "single": true },
+  "P571": { "field": "startDate", "single": true },
+  "P580": { "field": "startDate", "single": true },
+  "P592": { "field": "endDate", "single": true },
+  "P576": { "field": "endDate", "single": true },
+  "P625": { "field": "location", "single": true, "transform": "point" }
+}
